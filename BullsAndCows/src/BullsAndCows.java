@@ -11,7 +11,7 @@ public class BullsAndCows {
         attempts = 0;
     }
 
-    // Generate a random 4-digit code with unique digits
+    
     private void generateSecretCode() {
         List<Integer> digits = new ArrayList<>();
         for (int i = 0; i <= 9; i++) {
@@ -26,7 +26,7 @@ public class BullsAndCows {
         secretCode = code.toString();
     }
 
-    // Validate user input
+
     private boolean isValidGuess(String guess) {
         if (guess.length() != CODE_LENGTH) {
             System.out.println("Error: Please enter exactly " + CODE_LENGTH + " digits.");
@@ -38,7 +38,6 @@ public class BullsAndCows {
             return false;
         }
 
-        // Check for duplicate digits
         Set<Character> uniqueDigits = new HashSet<>();
         for (char c : guess.toCharArray()) {
             if (!uniqueDigits.add(c)) {
@@ -50,7 +49,7 @@ public class BullsAndCows {
         return true;
     }
 
-    // Calculate bulls and cows
+
     private int[] calculateBullsAndCows(String guess) {
         int bulls = 0;
         int cows = 0;
@@ -68,7 +67,7 @@ public class BullsAndCows {
         return new int[]{bulls, cows};
     }
 
-    // Main game loop
+
     public void play() {
         generateSecretCode();
 
@@ -86,7 +85,6 @@ public class BullsAndCows {
             System.out.print("Enter your guess (" + CODE_LENGTH + " unique digits) or 'giveup': ");
             String input = scanner.nextLine().trim();
 
-            // Check if user wants to give up
             if (input.equalsIgnoreCase("giveup")) {
                 gaveUp = true;
 
@@ -123,7 +121,6 @@ public class BullsAndCows {
         playAgain();
     }
 
-    // Ask if player wants to play again
     private void playAgain() {
         System.out.print("\nWould you like to play again? (yes/no): ");
         String response = scanner.nextLine().trim().toLowerCase();
@@ -142,4 +139,5 @@ public class BullsAndCows {
         BullsAndCows game = new BullsAndCows();
         game.play();
     }
+
 }
